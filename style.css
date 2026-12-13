@@ -1,0 +1,52 @@
+:root {
+  --fade-duration: 2.2s;   /* soft, slow transition */
+  --placeholder: #2b2f36;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#slideshow {
+  position: fixed;
+  inset: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-color: #191b1d;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity var(--fade-duration) ease-in-out;
+  pointer-events: none;
+}
+
+.slide.active { opacity: 1; }
+
+/* Invisible click zones covering each half of the screen */
+.zone {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 10;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.zone-left  { left: 0; }
+.zone-right { right: 0; }
+
+.zone.disabled { cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fade-duration: 0.6s; }
+}
