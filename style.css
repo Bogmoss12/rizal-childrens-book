@@ -32,7 +32,6 @@ html, body {
 
 .slide.active { opacity: 1; }
 
-/* Invisible click zones covering each half of the screen */
 .zone {
   position: fixed;
   top: 0;
